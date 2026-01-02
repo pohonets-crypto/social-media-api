@@ -1,12 +1,26 @@
 from django.contrib.auth import get_user_model
-from rest_framework import viewsets, mixins, generics, request
-from rest_framework.permissions import IsAuthenticatedOrReadOnly, IsAuthenticated, SAFE_METHODS
+from rest_framework import viewsets, mixins, generics
+from rest_framework.permissions import (IsAuthenticatedOrReadOnly,
+                                        IsAuthenticated)
 
-from social_media.models import Tag, Profile, Follow, Media, Post, Like, Comment
+from social_media.models import (Tag,
+                                 Profile,
+                                 Follow,
+                                 Media,
+                                 Post,
+                                 Like,
+                                 Comment)
 from social_media.permissions import IsOwnerProfile
-from social_media.serializers import TagSerializer, UserSerializer, \
-    FollowListSerializer, FollowDetailSerializer, MediaSerializer, ProfileSerializer, \
-    PostDetailSerializer, PostListSerializer, LikeSerializer, CommentSerializer
+from social_media.serializers import (TagSerializer,
+                                      UserSerializer,
+                                      FollowListSerializer,
+                                      FollowDetailSerializer,
+                                      MediaSerializer,
+                                      ProfileSerializer,
+                                      PostDetailSerializer,
+                                      PostListSerializer,
+                                      LikeSerializer,
+                                      CommentSerializer)
 
 
 class TagViewSet(mixins.ListModelMixin,
@@ -55,7 +69,6 @@ class FollowViewSet(viewsets.ModelViewSet):
 
     def perform_create(self, serializer):
         serializer.save(follower=self.request.user.profile)
-
 
 
 class MediaViewSet(viewsets.ModelViewSet):

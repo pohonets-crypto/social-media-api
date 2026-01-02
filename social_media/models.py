@@ -23,15 +23,12 @@ class UserManager(BaseUserManager):
         user.save(using=self._db)
         return user
 
-
     def create_user(self, email, password=None, **extra_fields):
         """Create and save a regular User with the given email and password."""
-
 
         extra_fields.setdefault("is_staff", False)
         extra_fields.setdefault("is_superuser", False)
         return self._create_user(email, password, **extra_fields)
-
 
     def create_superuser(self, email, password, **extra_fields):
         """Create and save a SuperUser with the given email and password."""
@@ -117,7 +114,8 @@ class Tag(models.Model):
 
 
 class Post(models.Model):
-    author = models.ForeignKey(Profile, on_delete=models.CASCADE, related_name="posts")
+    author = models.ForeignKey(
+        Profile, on_delete=models.CASCADE, related_name="posts")
     content = models.TextField()
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
@@ -142,9 +140,6 @@ class Like(models.Model):
 
     def __str__(self):
         return f"Liked by {self.author.user.email}"
-
-    class Meta:
-        unique_together = ("author", "post")
 
 
 class Comment(models.Model):

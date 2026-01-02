@@ -1,10 +1,14 @@
-from django.conf import settings
-from django.conf.urls.static import static
 from django.urls import path, include
 from rest_framework import routers
 
-from social_media.views import TagViewSet, CreateUserView, ProfileViewSet, FollowViewSet, MediaViewSet, PostViewSet, \
-    LikeViewSet, CommentViewSet
+from social_media.views import (TagViewSet,
+                                CreateUserView,
+                                ProfileViewSet,
+                                FollowViewSet,
+                                MediaViewSet,
+                                PostViewSet,
+                                LikeViewSet,
+                                CommentViewSet)
 
 router = routers.DefaultRouter()
 router.register("tags", TagViewSet)

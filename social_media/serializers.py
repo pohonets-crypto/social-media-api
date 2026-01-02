@@ -1,7 +1,13 @@
 from django.contrib.auth import get_user_model
 from rest_framework import serializers
 
-from social_media.models import Tag, Profile, Follow, Media, Post, Like, Comment
+from social_media.models import (Tag,
+                                 Profile,
+                                 Follow,
+                                 Media,
+                                 Post,
+                                 Like,
+                                 Comment)
 
 
 class TagSerializer(serializers.ModelSerializer):
@@ -34,6 +40,7 @@ class UserSerializer(serializers.ModelSerializer):
 
 class ProfileSerializer(serializers.ModelSerializer):
     user = serializers.CharField(source="user.email", read_only=True)
+
     class Meta:
         model = Profile
         fields = ("id",
@@ -46,8 +53,11 @@ class ProfileSerializer(serializers.ModelSerializer):
 
 
 class FollowListSerializer(serializers.ModelSerializer):
-    follower_email = serializers.CharField(source="follower.user.email", read_only=True)
-    followed_email = serializers.CharField(source="followed.user.email", read_only=True)
+    follower_email = serializers.CharField(
+        source="follower.user.email", read_only=True)
+    followed_email = serializers.CharField(
+        source="followed.user.email", read_only=True)
+
     class Meta:
         model = Follow
         fields = (
@@ -114,6 +124,7 @@ class PostDetailSerializer(serializers.ModelSerializer):
     )
     media = MediaSerializer(many=True, read_only=True)
     tags = TagSerializer(many=True, read_only=True)
+
     class Meta:
         model = Post
         fields = (
@@ -128,7 +139,6 @@ class PostDetailSerializer(serializers.ModelSerializer):
             "content",
             "is_published",
         )
-
 
     def create(self, validated_data):
         tags = validated_data.pop("tag_ids", [])
@@ -155,13 +165,14 @@ class LikeSerializer(serializers.ModelSerializer):
         user = getattr(request, "user", None)
         profile = getattr(user, "profile", None)
         post = attrs.get("post")
-        if profile and post and Like.objects.filter(author=profile, post=post).exists():
+        if profile and post and Like.objects.filter(
+                author=profile, post=post).exists():
             raise serializers.ValidationError("You already liked this post")
         return attrs
 
 
-
 class CommentSerializer(serializers.ModelSerializer):
+
     class Meta:
         model = Comment
         fields = (
