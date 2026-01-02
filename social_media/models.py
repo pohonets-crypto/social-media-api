@@ -124,6 +124,7 @@ class Post(models.Model):
     is_published = models.BooleanField(default=False)
     media = models.ManyToManyField(Media, blank=True, related_name="posts")
     tags = models.ManyToManyField(Tag, blank=True, related_name="posts")
+    scheduled_at = models.DateTimeField(blank=True, null=True)
 
     def __str__(self):
         return f"Post by {self.author.user.email}"
@@ -135,6 +136,9 @@ class Like(models.Model):
     post = models.ForeignKey(
         Post, on_delete=models.CASCADE, related_name="likes")
     created_at = models.DateTimeField(auto_now_add=True, db_index=True)
+
+    class Meta:
+        unique_together = ("author", "post")
 
     def __str__(self):
         return f"Liked by {self.author.user.email}"
