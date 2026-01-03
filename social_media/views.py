@@ -44,10 +44,13 @@ class ProfileViewSet(viewsets.ModelViewSet):
     def get_permissions(self):
         if self.action in ("list", "retrieve"):
             return [IsAuthenticatedOrReadOnly()]
+
         if self.action == "create":
             return [IsAuthenticated()]
+
         if self.action in ("update", "partial_update", "destroy"):
             return [IsOwnerProfile()]
+
         return [IsAuthenticatedOrReadOnly()]
 
     def perform_create(self, serializer):
@@ -58,9 +61,18 @@ class FollowViewSet(viewsets.ModelViewSet):
 
     queryset = Follow.objects.select_related(
         "follower__user", "followed__user").all()
-    permission_classes = (
-        IsOwnerProfile,
-    )
+
+    def get_permissions(self):
+        if self.action in ("list", "retrieve"):
+            return [IsAuthenticatedOrReadOnly()]
+
+        if self.action == "create":
+            return [IsAuthenticated()]
+
+        if self.action in ("update", "partial_update", "destroy"):
+            return [IsOwnerProfile()]
+
+        return [IsAuthenticatedOrReadOnly()]
 
     def get_serializer_class(self):
         if self.action == "list":
@@ -85,10 +97,13 @@ class PostViewSet(viewsets.ModelViewSet):
     def get_permissions(self):
         if self.action in ("list", "retrieve"):
             return [IsAuthenticatedOrReadOnly()]
+
         if self.action == "create":
             return [IsAuthenticated()]
+
         if self.action in ("update", "partial_update", "destroy"):
             return [IsOwnerProfile()]
+
         return [IsAuthenticatedOrReadOnly()]
 
     def perform_create(self, serializer):

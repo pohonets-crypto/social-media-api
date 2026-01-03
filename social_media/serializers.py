@@ -79,6 +79,17 @@ class FollowDetailSerializer(serializers.ModelSerializer):
         )
         read_only_fields = ("follower",)
 
+    def validate(self, attrs):
+        request = self.context.get("request")
+        follower = getattr(request.user, "profile", None)
+        followed = attrs.get("followed")
+
+        if follower and followed and follower == followed:
+            raise serializers.ValidationError(
+                "You can't follow yourself"
+            )
+        return attrs
+
 
 class MediaSerializer(serializers.ModelSerializer):
     class Meta:

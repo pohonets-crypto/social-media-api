@@ -95,7 +95,7 @@ class Follow(models.Model):
         super().save(*args, **kwargs)
 
     def __str__(self):
-        return self.followed.email
+        return self.followed.user.email
 
 
 class Media(models.Model):
@@ -139,7 +139,7 @@ class Like(models.Model):
         unique_together = ("author", "post")
 
     def __str__(self):
-        return f"Liked by {self.author.user.email}"
+        return f"Like by {self.author.user.email}"
 
 
 class Comment(models.Model):
